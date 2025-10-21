@@ -1,0 +1,34 @@
+{% extends 'school/base.html' %}
+
+{% block title %}Список учителей{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1> Список учителей</h1>
+    <p>Всего учителей: {{ teachers|length }}</p>
+</div>
+
+{% for teacher in teachers %}
+<div class="card">
+    <h2>{{ teacher.name }}</h2>
+    <p><strong>Предмет:</strong> {{ teacher.subject }}</p>
+
+    <div style="margin: 1rem 0;">
+        <h3> Ученики ({{ teacher.students.count }}):</h3>
+        {% if teacher.students.all %}
+            <ul style="margin-left: 2rem;">
+            {% for student in teacher.students.all %}
+                <li>{{ student.name }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p style="color: #999;">У учителя пока нет учеников</p>
+        {% endif %}
+    </div>
+</div>
+{% empty %}
+<div class="card">
+    <p>Нет учителей в базе данных.</p>
+</div>
+{% endfor %}
+{% endblock %}

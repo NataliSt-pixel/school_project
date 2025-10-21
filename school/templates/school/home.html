@@ -1,0 +1,22 @@
+{% extends 'school/base.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1> Добро пожаловать в школьную систему!</h1>
+    <p>Система управления учениками и учителями с связью Many-to-Many</p>
+
+    <div style="margin: 2rem 0;">
+        <a href="{% url 'school:student_list' %}" class="btn"> Список учеников</a>
+        <a href="{% url 'school:teacher_list' %}" class="btn"> Список учителей</a>
+        <a href="/admin/" class="btn"> Админ-панель</a>
+    </div>
+</div>
+
+<div class="card">
+    <h2>О системе</h2>
+    <p>Эта система демонстрирует связь Many-to-Many между учениками и учителями.</p>
+    <p>Каждый ученик может иметь нескольких учителей, и каждый учитель может учить нескольких учеников.</p>
+</div>
+{% endblock %}
